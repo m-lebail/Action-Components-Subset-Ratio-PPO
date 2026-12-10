@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.venv/
+/build/
+/dist/
+
+# Training outputs
+/lifelong_mapf/runs/
+/lifelong_mapf/reproduction_runs/
+
+# Local environment settings
+.env
+.env.*

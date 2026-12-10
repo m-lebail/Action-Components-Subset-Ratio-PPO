@@ -1,0 +1,71 @@
+seed: 1
+device: auto
+updates: 260
+
+reproducibility:
+  deterministic: true
+
+env:
+  task_mode: lifelong
+  num_envs: 64
+  num_agents: 40
+  height: 10
+  width: 10
+  obstacle_density_range: [0.0, 0.0]
+  fov_radius: 4
+  max_episode_steps: 30
+  obs_channels:
+    - agents
+    - obstacles
+    - cost_to_go
+  reward:
+    distance_coef: 0.0
+    success_bonus: 0.0
+    goal_completion_bonus: 1.0
+
+model:
+  model_dim: 96
+  num_blocks: 2
+  num_heads: 4
+  goal_dim: 16
+  actor_factorization: autoregressive
+
+runtime:
+  compile_policy: true
+  compile_mode: reduce-overhead
+
+ppo:
+  n_steps: 30
+  ppo_epochs: 30
+  target_kl: 0.03
+  num_mini_batch: 1
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.1
+  value_clip_coef: 0.2
+  value_coef: 1.0
+  entropy_coef: 0.01
+  learning_rate: 0.0003
+  max_grad_norm: 10.0
+  use_clipped_value_loss: true
+  use_huber_loss: true
+  huber_delta: 10.0
+  use_valuenorm: true
+  normalize_advantages: true
+  partition_family: joint
+  subset_size: null
+  use_mixture_transfer_weighting: false
+
+eval:
+  enabled: false
+  seed: 21001
+  mode: stochastic
+  stochastic_action_seed: 31001
+  interval: 25
+  episodes: 32
+
+logging:
+  output_dir: lifelong_mapf/runs
+  run_name: lifelong_n40_open_autoregressive_joint_ratio
+  use_wandb: true
+  wandb_project: Subset_Ratio_PPO_LMAPF_N40_Open

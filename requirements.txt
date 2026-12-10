@@ -1,0 +1,5 @@
+numpy==1.26.4
+matplotlib==3.10.9
+Pillow==12.2.0
+PyYAML==6.0.3
+wandb==0.25.0

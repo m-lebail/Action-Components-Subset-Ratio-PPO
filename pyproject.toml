@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "action-components-subset-ratio-ppo"
+version = "0.1.0"
+description = "Subset-ratio PPO for multi-agent path finding"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.10,<3.11",
+  "numpy>=1.26,<2",
+  "Pillow>=12.2,<13",
+  "PyYAML>=6,<7",
+  "torch>=2.11,<2.12",
+  "wandb>=0.25,<0.26",
+]
+
+[tool.setuptools.packages.find]
+include = ["lifelong_mapf*"]
